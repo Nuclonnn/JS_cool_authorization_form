@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Вход в аккаунт</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+    <div id="garland" class="garland" aria-hidden="true"></div>
+    <canvas id="repair-cat" class="repair-cat" width="16" height="16" aria-hidden="true"></canvas>
+
+    <div class="page">
+      <header class="page-header">
+        <h1 id="login-title">Вход в аккаунт</h1>
+        <button
+          type="button"
+          id="contrast-toggle"
+          class="corner-mark"
+          aria-label="Переключить инверсию цветов"
+          aria-pressed="false"
+          title="Переключить инверсию"
+        >
+          ◆
+        </button>
+      </header>
+
+      <main class="page-main">
+        <div class="panel-frame">
+          <form
+            id="login-form"
+            class="panel"
+            method="post"
+            aria-labelledby="login-title"
+            novalidate
+          >
+            <div class="field">
+              <label for="email">Электронная почта</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="name@example.com"
+                autocomplete="username"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="password">Пароль</label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Не менее 8 символов"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+
+            <label class="remember" for="remember-device">
+              <input id="remember-device" name="remember-device" type="checkbox" />
+              <span>Оставаться в аккаунте</span>
+            </label>
+
+            <button type="submit" class="btn">Войти</button>
+
+            <p id="login-message" class="status-message" role="status" aria-live="polite"></p>
+
+            <div class="divider" aria-hidden="true">
+              <span>или через</span>
+            </div>
+
+            <div class="social-buttons" role="group" aria-label="Вход через соцсети">
+              <button type="button" class="btn social-btn" aria-label="Войти через Gmail" disabled>
+                Gmail
+              </button>
+              <button type="button" class="btn social-btn" aria-label="Войти через Yandex" disabled>
+                Yandex
+              </button>
+            </div>
+          </form>
+
+          <section id="account-panel" class="panel" aria-labelledby="account-message" hidden>
+            <p id="account-message" class="account-text" tabindex="-1">
+              Вы вошли как <strong id="account-email"></strong>
+            </p>
+            <p id="session-warning" class="status-message" role="status" aria-live="polite"></p>
+            <button type="button" id="sign-out" class="btn">Выйти</button>
+          </section>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        <button
+          type="button"
+          class="footer-link"
+          data-notice="Восстановление пароля пока не подключено."
+        >
+          Забыли пароль?
+        </button>
+        <span class="footer-sep" aria-hidden="true">/</span>
+        <button
+          type="button"
+          class="footer-link"
+          data-notice="Регистрация новых аккаунтов пока недоступна."
+        >
+          Регистрация
+        </button>
+      </footer>
+    </div>
+
+    <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+  </body>
+</html>
